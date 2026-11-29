@@ -9,129 +9,20 @@
       "heading": "Choose your day",
       "layout": "grid",
       "cards": [
-        {
-          "title": "2 hours",
-          "lines": [
-            {
-              "kind": "price",
-              "label": "1 photographer",
-              "price": "3550"
-            }
-          ]
-        },
-        {
-          "title": "4 hours",
-          "tag": "Mini day",
-          "lines": [
-            {
-              "kind": "price",
-              "label": "2 photographers",
-              "price": "5500"
-            },
-            {
-              "kind": "price",
-              "label": "1 photographer",
-              "price": "4500"
-            }
-          ]
-        },
-        {
-          "title": "8 hours",
-          "tag": "Half day",
-          "lines": [
-            {
-              "kind": "price",
-              "label": "2 photographers",
-              "price": "7000"
-            },
-            {
-              "kind": "price",
-              "label": "1 photographer",
-              "price": "6000"
-            }
-          ]
-        },
-        {
-          "title": "12 hours",
-          "tag": "Full day",
-          "lines": [
-            {
-              "kind": "price",
-              "label": "2 photographers",
-              "price": "9000"
-            },
-            {
-              "kind": "price",
-              "label": "1 photographer",
-              "price": "7000"
-            }
-          ]
-        },
-        {
-          "title": "14 hours",
-          "lines": [
-            {
-              "kind": "price",
-              "label": "2 photographers",
-              "price": "11K"
-            },
-            {
-              "kind": "price",
-              "label": "1 photographer",
-              "price": "9K"
-            }
-          ]
-        }
+        { "title": "2 hours", "lines": [{ "kind": "price", "label": "1 photographer", "price": "3500" }] },
+        { "title": "4 hours", "tag": "Mini day", "lines": [{ "kind": "price", "label": "2 photographers", "price": "5500" }, { "kind": "price", "label": "1 photographer", "price": "4500" }] },
+        { "title": "8 hours", "tag": "Half day", "lines": [{ "kind": "price", "label": "2 photographers", "price": "7000" }, { "kind": "price", "label": "1 photographer", "price": "6000" }] },
+        { "title": "12 hours", "tag": "Full day", "lines": [{ "kind": "price", "label": "2 photographers", "price": "9000" }, { "kind": "price", "label": "1 photographer", "price": "7000" }] },
+        { "title": "14 hours", "lines": [{ "kind": "price", "label": "2 photographers", "price": "11K" }, { "kind": "price", "label": "1 photographer", "price": "9K" }] }
       ]
     },
     {
       "heading": "Extras",
       "layout": "split",
       "cards": [
-        {
-          "title": "Promo video",
-          "lines": [
-            {
-              "kind": "price",
-              "label": "4–7 min (12 hours)",
-              "price": "5500"
-            },
-            {
-              "kind": "price",
-              "label": "3–5 min (8 hours)",
-              "price": "4500"
-            }
-          ]
-        },
-        {
-          "title": "Casual session",
-          "lines": [
-            {
-              "kind": "price",
-              "label": "Inside Cairo",
-              "price": "3500"
-            },
-            {
-              "kind": "price",
-              "label": "Outside Cairo",
-              "price": "6000"
-            }
-          ]
-        },
-        {
-          "lines": [
-            {
-              "kind": "price",
-              "label": "Extra photographer",
-              "price": "2000"
-            },
-            {
-              "kind": "price",
-              "label": "Extra hour",
-              "price": "1000"
-            }
-          ]
-        }
+        { "title": "Promo video", "lines": [{ "kind": "price", "label": "4–7 min (12 hours)", "price": "5500" }, { "kind": "price", "label": "3–5 min (8 hours)", "price": "4500" }] },
+        { "title": "Casual session", "lines": [{ "kind": "price", "label": "Inside Cairo", "price": "3500" }, { "kind": "price", "label": "Outside Cairo", "price": "6000" }] },
+        { "lines": [{ "kind": "price", "label": "Extra photographer", "price": "2000" }, { "kind": "price", "label": "Extra hour", "price": "1000" }] }
       ],
       "termsHeading": "Terms & conditions",
       "terms": [
@@ -145,27 +36,12 @@
   ],
   "contact": {
     "line": "For booking, call",
-    "phones": [
-      "01066221916",
-      "01202887436"
-    ],
+    "phones": ["01066221916", "01202887436"],
     "tail": ", or send a message on WhatsApp.",
     "buttons": [
-      {
-        "label": "WhatsApp 01202887436",
-        "href": "https://wa.me/201202887436",
-        "primary": true
-      },
-      {
-        "label": "Call 01066221916",
-        "href": "tel:+201066221916",
-        "primary": false
-      },
-      {
-        "label": "Call 01202887436",
-        "href": "tel:+201202887436",
-        "primary": false
-      }
+      { "label": "WhatsApp 01202887436", "href": "https://wa.me/201202887436", "primary": true },
+      { "label": "Call 01066221916", "href": "tel:+201066221916" },
+      { "label": "Call 01202887436", "href": "tel:+201202887436" }
     ]
   },
   "footer": "Makram Khairy — wedding and portrait photographer. Packages 2026."
