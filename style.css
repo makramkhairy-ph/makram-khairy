@@ -1,4 +1,4 @@
-:root { --ink: #2b2320; --muted: #7a6f68; --line: #e5ddd4; --paper: #fbf7f2; --accent: #4a2f27; }
+:root { --ink: #2b2320; --muted: #7a6f68; --line: #e5ddd4; --paper: #fbf7f2; --accent: #4a2f27; --gold: #b08d57; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; }
 main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 72px; }
@@ -6,15 +6,28 @@ h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; lette
 h1 { font-size: 2.2rem; margin: 0 0 10px; }
 .role { color: var(--muted); margin: 0 0 22px; }
 .intro { font-size: 1.05rem; margin: 0; max-width: 34em; }
+
+/* top navigation */
+.site-nav { position: sticky; top: 0; z-index: 30; background: rgba(251, 247, 242, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 1000px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.nav-inner::-webkit-scrollbar { display: none; }
+.brand { font-family: Georgia, "Times New Roman", serif; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; margin-right: auto; }
+.nav-link { color: var(--muted); text-decoration: none; font-size: 0.92rem; padding: 4px 0; border-bottom: 1px solid transparent; }
+.nav-link:hover, .nav-link:focus-visible { color: var(--ink); }
+.nav-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--gold); }
+section[id] { scroll-margin-top: 76px; }
+
 .facts { margin: 40px 0 8px; border-top: 1px solid var(--line); }
 .facts .row { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
 .facts .label { color: var(--muted); }
 .facts .value { text-align: right; }
 .gallery { margin-top: 44px; }
 h2 { font-size: 1.45rem; margin: 0 0 18px; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.shot { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; overflow: hidden; aspect-ratio: 3 / 4; }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+/* gallery: one large photo per row on phones, two staggered columns on wider screens */
+.grid { display: block; column-count: 1; column-gap: 10px; }
+.shot { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; overflow: hidden; break-inside: avoid; -webkit-column-break-inside: avoid; }
+.shot img { display: block; width: 100%; height: auto; }
 .note { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
 .booking { margin-top: 48px; }
 .booking p { max-width: 34em; }
@@ -27,9 +40,59 @@ dialog .bar { display: flex; align-items: center; justify-content: center; gap: 
 dialog button { background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
 #close { position: fixed; top: 12px; right: 14px; font-size: 2rem; }
 #count { font-size: 0.9rem; color: #e8ded6; }
+
+/* packages pages */
+.pkg-head { text-align: center; padding: 10px 0 0; }
+.pkg-brand { font-family: Georgia, "Times New Roman", serif; font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+.pkg-title { font-family: Georgia, "Times New Roman", serif; font-size: 2.05rem; letter-spacing: 0.02em; margin: 0; }
+.pkg-script { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.45rem; color: var(--gold); margin: 0; }
+.pkg-year { display: inline-block; margin: 16px 0 0; padding: 5px 18px; border: 1px solid var(--gold); border-radius: 999px; color: var(--accent); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.pkg-section { margin-top: 34px; }
+.pkg-block + .pkg-block { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--line); }
+.pkg-section > h2 { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-align: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 16px; }
+
+.pkg-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.pkg { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: #fff; display: flex; flex-direction: column; }
+.pkg h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1.2rem; margin: 0; }
+.pkg .tag { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 4px 0 0; }
+.pkg ul.inc { list-style: none; margin: 12px 0 14px; padding: 0; font-size: 0.9rem; color: var(--muted); }
+.pkg ul.inc li { padding: 2px 0; }
+.pkg .price { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; }
+.pkg .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); margin-left: 5px; }
+.pkg .pr { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0 0; font-size: 0.9rem; color: var(--muted); }
+.pkg .pr .v { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; color: var(--ink); }
+.v small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--muted); margin-left: 4px; }
+
+.pkg-card { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: #fff; }
+.pkg-card h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; margin: 0 0 12px; }
+.pkg-line { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.pkg-line:first-of-type { border-top: 0; }
+.pkg-line .k { color: var(--muted); }
+.pkg-line .v { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; }
+.cap { margin: -2px 0 10px; font-size: 0.78rem; color: var(--muted); font-style: italic; }
+.terms { list-style: none; padding: 0; margin: 0; }
+.terms li { position: relative; padding: 0 0 0 28px; margin-bottom: 12px; font-size: 0.92rem; }
+.terms li::before { content: "✓"; position: absolute; left: 2px; top: 0; color: var(--gold); font-size: 0.95rem; }
+.contact { margin-top: 40px; border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-align: center; background: #fff; }
+.contact p { margin: 0 0 14px; font-size: 0.95rem; }
+.contact .acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.contact a.act { display: inline-block; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-size: 0.92rem; border: 1px solid var(--accent); color: var(--accent); }
+.contact a.act.primary { background: var(--accent); color: #fff; }
+.fineprint { color: var(--muted); font-size: 0.82rem; text-align: center; margin: 10px 0 0; }
+
+@media (max-width: 559px) {
+  .brand { display: none; }
+  .nav-inner { gap: 16px; justify-content: space-between; padding: 12px 16px; }
+}
+
 @media (min-width: 760px) {
   main { padding: 64px 32px 96px; }
   h1 { font-size: 3rem; }
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .shot { border-radius: 18px; }
+  .grid { column-count: 2; column-gap: 14px; }
+  .shot { margin-bottom: 14px; border-radius: 18px; }
+  .nav-inner { padding: 14px 32px; }
+  .pkg-title { font-size: 2.9rem; }
+  .pkg-script { font-size: 1.95rem; }
+  .pkg-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pkg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
 }
