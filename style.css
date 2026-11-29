@@ -96,3 +96,7 @@ dialog button { background: none; border: 0; color: #fff; font-size: 1.6rem; cur
   .pkg-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   .pkg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
 }
+
+
+/* space between stacked cards in one section (was an inline style) */
+.pkg-section > .pkg-card + .pkg-card, .pkg-section > .pkg-grid + .pkg-card { margin-top: 12px; }

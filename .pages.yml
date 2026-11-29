@@ -4,7 +4,7 @@ media:
 
 content:
   - name: site
-    label: Site text
+    label: Home page
     type: file
     path: content.json
     fields:
@@ -58,5 +58,307 @@ content:
         label: Instagram link
         type: string
       - name: footerText
+        label: Footer line
+        type: string
+
+  - name: packages2026
+    label: Packages 2026
+    type: file
+    path: packages-2026.json
+    format: json
+    fields:
+      - name: year
+        label: Year badge
+        type: string
+      - name: brand
+        label: Small line above WEDDING
+        type: string
+      - name: title
+        label: Big title
+        type: string
+      - name: script
+        label: Word under the title
+        type: string
+      - name: separators
+        label: Separator lines between sections
+        type: boolean
+        hidden: true
+      - name: sections
+        label: Sections
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.heading}"
+        fields:
+          - name: heading
+            label: Section heading
+            type: string
+          - name: layout
+            label: Layout
+            type: select
+            hidden: true
+            options:
+              values: [grid, cards, split, plain]
+          - name: cards
+            label: Cards
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: Card title
+                type: string
+              - name: tag
+                label: Small line under the title
+                type: string
+              - name: includes
+                label: What is included (one per line)
+                type: string
+                list: true
+              - name: price
+                label: Big price, only when the card has a single price
+                type: string
+              - name: lines
+                label: Price lines and notes
+                type: block
+                list: true
+                blockKey: kind
+                blocks:
+                  - name: price
+                    label: Price line
+                    fields:
+                      - name: label
+                        label: What it is
+                        type: string
+                      - name: price
+                        label: Price (number only, EGP is added)
+                        type: string
+                  - name: note
+                    label: Note
+                    fields:
+                      - name: text
+                        label: Note text
+                        type: text
+          - name: promo
+            label: Box under the cards (optional)
+            type: object
+            fields:
+              - name: title
+                label: Box title
+                type: string
+              - name: lines
+                label: Price lines
+                type: block
+                list: true
+                blockKey: kind
+                blocks:
+                  - name: price
+                    label: Price line
+                    fields:
+                      - name: label
+                        label: What it is
+                        type: string
+                      - name: price
+                        label: Price (number only, EGP is added)
+                        type: string
+                  - name: note
+                    label: Note
+                    fields:
+                      - name: text
+                        label: Note text
+                        type: text
+          - name: fineprint
+            label: Small line under the cards
+            type: string
+          - name: termsHeading
+            label: Terms heading
+            type: string
+          - name: terms
+            label: Terms (one per line)
+            type: string
+            list: true
+      - name: contact
+        label: Booking box
+        type: object
+        fields:
+          - name: line
+            label: Text before the phone numbers
+            type: string
+          - name: phones
+            label: Phone numbers
+            type: string
+            list: true
+          - name: tail
+            label: Text after the phone numbers
+            type: string
+          - name: buttons
+            label: Buttons
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button text
+                type: string
+              - name: href
+                label: Link
+                type: string
+              - name: primary
+                label: Filled button
+                type: boolean
+      - name: footer
+        label: Footer line
+        type: string
+
+  - name: packages2027
+    label: Packages 2027
+    type: file
+    path: packages-2027.json
+    format: json
+    fields:
+      - name: year
+        label: Year badge
+        type: string
+      - name: brand
+        label: Small line above WEDDING
+        type: string
+      - name: title
+        label: Big title
+        type: string
+      - name: script
+        label: Word under the title
+        type: string
+      - name: separators
+        label: Separator lines between sections
+        type: boolean
+        hidden: true
+      - name: sections
+        label: Sections
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.heading}"
+        fields:
+          - name: heading
+            label: Section heading
+            type: string
+          - name: layout
+            label: Layout
+            type: select
+            hidden: true
+            options:
+              values: [grid, cards, split, plain]
+          - name: cards
+            label: Cards
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: Card title
+                type: string
+              - name: tag
+                label: Small line under the title
+                type: string
+              - name: includes
+                label: What is included (one per line)
+                type: string
+                list: true
+              - name: price
+                label: Big price, only when the card has a single price
+                type: string
+              - name: lines
+                label: Price lines and notes
+                type: block
+                list: true
+                blockKey: kind
+                blocks:
+                  - name: price
+                    label: Price line
+                    fields:
+                      - name: label
+                        label: What it is
+                        type: string
+                      - name: price
+                        label: Price (number only, EGP is added)
+                        type: string
+                  - name: note
+                    label: Note
+                    fields:
+                      - name: text
+                        label: Note text
+                        type: text
+          - name: promo
+            label: Box under the cards (optional)
+            type: object
+            fields:
+              - name: title
+                label: Box title
+                type: string
+              - name: lines
+                label: Price lines
+                type: block
+                list: true
+                blockKey: kind
+                blocks:
+                  - name: price
+                    label: Price line
+                    fields:
+                      - name: label
+                        label: What it is
+                        type: string
+                      - name: price
+                        label: Price (number only, EGP is added)
+                        type: string
+                  - name: note
+                    label: Note
+                    fields:
+                      - name: text
+                        label: Note text
+                        type: text
+          - name: fineprint
+            label: Small line under the cards
+            type: string
+          - name: termsHeading
+            label: Terms heading
+            type: string
+          - name: terms
+            label: Terms (one per line)
+            type: string
+            list: true
+      - name: contact
+        label: Booking box
+        type: object
+        fields:
+          - name: line
+            label: Text before the phone numbers
+            type: string
+          - name: phones
+            label: Phone numbers
+            type: string
+            list: true
+          - name: tail
+            label: Text after the phone numbers
+            type: string
+          - name: buttons
+            label: Buttons
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button text
+                type: string
+              - name: href
+                label: Link
+                type: string
+              - name: primary
+                label: Filled button
+                type: boolean
+      - name: footer
         label: Footer line
         type: string

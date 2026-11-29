@@ -1,0 +1,114 @@
+{
+  "year": "2027",
+  "brand": "Makram Khairy — Photographer",
+  "title": "WEDDING",
+  "script": "Packages",
+  "separators": true,
+  "sections": [
+    {
+      "heading": "Full Day & VIP",
+      "layout": "grid",
+      "cards": [
+        {
+          "title": "Full Day",
+          "includes": ["2 photographers", "Preparation shoots", "Photo session", "Party shoots"],
+          "lines": [{ "kind": "price", "label": "12 hours", "price": "12000" }, { "kind": "price", "label": "16 hours", "price": "15000" }]
+        },
+        {
+          "title": "Full Day Plus",
+          "tag": "Promo included",
+          "includes": ["2 photographers", "Preparation shoots", "Photo session", "Party shoots"],
+          "lines": [{ "kind": "price", "label": "12 hours", "price": "18000" }, { "kind": "price", "label": "16 hours", "price": "21000" }]
+        },
+        {
+          "title": "VIP Day",
+          "tag": "Casual session · Promo included",
+          "includes": ["2 photographers", "Preparation shoots", "Photo session", "Party shoots", "Album 30*60"],
+          "lines": [{ "kind": "price", "label": "12 hours", "price": "22000" }, { "kind": "price", "label": "16 hours", "price": "25000" }]
+        }
+      ],
+      "promo": { "title": "Promo", "lines": [{ "kind": "price", "label": "Full Day promo", "price": "8000" }] }
+    },
+    {
+      "heading": "Half Day, Mini Day, Session Only & Half Day Plus",
+      "layout": "grid",
+      "cards": [
+        { "title": "Half Day", "tag": "8 hours", "includes": ["2 photographers", "Photo session", "Party shoots"], "price": "9000" },
+        { "title": "Mini Day", "tag": "4 hours", "includes": ["2 photographers", "Photo session", "Party shoots"], "price": "7000" },
+        { "title": "Half Day Plus", "tag": "Promo · 8 hours", "includes": ["2 photographers", "Photo session", "Party shoots"], "price": "14000" },
+        { "title": "Session Only", "tag": "2 hours", "includes": ["1 photographer", "Photo session"], "price": "4000" }
+      ],
+      "promo": { "title": "Promo", "lines": [{ "kind": "price", "label": "Half Day promo", "price": "6000" }] }
+    },
+    {
+      "heading": "4K Wireless Cameras Full Recording",
+      "layout": "grid",
+      "cards": [
+        {
+          "title": "Party",
+          "tag": "4–6 hours",
+          "lines": [
+            { "kind": "price", "label": "1 camera", "price": "5000" },
+            { "kind": "price", "label": "2 cameras", "price": "9000" },
+            { "kind": "price", "label": "1 crane", "price": "7000" },
+            { "kind": "price", "label": "1 camera + crane", "price": "11000" },
+            { "kind": "price", "label": "2 cameras + crane", "price": "15000" }
+          ]
+        },
+        {
+          "title": "Church",
+          "tag": "1–2 hours",
+          "lines": [{ "kind": "price", "label": "1 camera", "price": "3000" }, { "kind": "price", "label": "2 cameras", "price": "5000" }]
+        },
+        {
+          "title": "Extras",
+          "lines": [{ "kind": "price", "label": "1 wireless device", "price": "1500" }, { "kind": "price", "label": "Mixer (live stream)", "price": "8000" }]
+        }
+      ],
+      "fineprint": "Delivery within 30 working days. Online link."
+    },
+    {
+      "heading": "Extras",
+      "layout": "cards",
+      "cards": [
+        {
+          "lines": [
+            { "kind": "price", "label": "Extra photographer", "price": "2000" },
+            { "kind": "price", "label": "Extra hour", "price": "1500" },
+            { "kind": "price", "label": "Media coverage", "price": "5000" },
+            { "kind": "note", "text": "Same day delivery for all raw files" },
+            { "kind": "price", "label": "Album", "price": "2000" },
+            { "kind": "price", "label": "Raw videos", "price": "4000" },
+            { "kind": "price", "label": "Raw photos", "price": "2000" }
+          ]
+        },
+        {
+          "title": "Casual session",
+          "lines": [{ "kind": "price", "label": "Inside Cairo", "price": "4000" }, { "kind": "price", "label": "Outside Cairo", "price": "6000" }]
+        }
+      ]
+    },
+    {
+      "heading": "Terms & conditions",
+      "layout": "plain",
+      "terms": [
+        "Transportation fees applied for destination weddings outside Cairo.",
+        "All wedding packages include a professional second photographer.",
+        "We deliver in 30 working days, online.",
+        "50% payment must be paid to confirm your reservation, and it is refundable up to 3 months prior to the wedding.",
+        "All photos will be color corrected only (no skin softening)."
+      ]
+    }
+  ],
+  "contact": {
+    "line": "For booking, call",
+    "phones": ["01066221916", "01202887436"],
+    "tail": ", or send a message on WhatsApp.",
+    "buttons": [
+      { "label": "WhatsApp 01202887436", "href": "https://wa.me/201202887436", "primary": true },
+      { "label": "Call 01066221916", "href": "tel:+201066221916" },
+      { "label": "Call 01202887436", "href": "tel:+201202887436" }
+    ]
+  },
+  "footer": "Makram Khairy — wedding and portrait photographer. Packages 2027."
+}
