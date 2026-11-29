@@ -11,6 +11,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Makram Khairy</a>
+    <a class="nav-link" href="index.html#work" aria-current="page">Work</a>
+    <a class="nav-link" href="packages-2026.html">Packages 2026</a>
+    <a class="nav-link" href="packages-2027.html">Packages 2027</a>
+  </div>
+</nav>
 <main id="page" hidden></main>
 <dialog id="viewer">
   <button id="close" aria-label="Close">×</button>
@@ -32,7 +40,7 @@ fetch('content.json').then(r => r.json()).then(data => {
       <p class="intro"></p>
     </header>
     <section class="facts"></section>
-    <section class="gallery">
+    <section class="gallery" id="work">
       <h2></h2>
       <div class="grid"></div>
       <p class="note"></p>
@@ -66,7 +74,7 @@ fetch('content.json').then(r => r.json()).then(data => {
     const img = document.createElement('img');
     img.src = photo.src;
     img.alt = photo.alt;
-    img.loading = index > 2 ? 'lazy' : 'eager';
+    img.loading = index > 1 ? 'lazy' : 'eager';
     btn.appendChild(img);
     btn.addEventListener('click', () => open(index));
     grid.appendChild(btn);
