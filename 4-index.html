@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makram Khairy — Wedding and portrait photographer</title>
+<meta name="description" content="Let's freeze your dream moments. Based in Cairo, available worldwide.">
+<meta property="og:title" content="Makram Khairy — Wedding and portrait photographer">
+<meta property="og:description" content="Let's freeze your dream moments. Based in Cairo, available worldwide.">
+<meta property="og:image" content="photos/makram-11.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Makram Khairy</a>
+    <a class="nav-link" href="index.html#work" aria-current="page">Work</a>
+    <a class="nav-link" href="packages-2026.html">Packages 2026</a>
+    <a class="nav-link" href="packages-2027.html">Packages 2027</a>
+  </div>
+</nav>
+<main id="page" hidden></main>
+<dialog id="viewer">
+  <button id="close" aria-label="Close">×</button>
+  <img id="big" alt="">
+  <div class="bar">
+    <button id="prev" aria-label="Previous photo">‹</button>
+    <span id="count"></span>
+    <button id="next" aria-label="Next photo">›</button>
+  </div>
+</dialog>
+<script>
+fetch('content.json').then(r => r.json()).then(data => {
+  const page = document.getElementById('page');
+  document.title = data.name + ' — ' + data.role;
+  page.innerHTML = `
+    <header>
+      <h1></h1>
+      <p class="role"></p>
+      <p class="intro"></p>
+    </header>
+    <section class="facts"></section>
+    <section class="gallery" id="work">
+      <h2></h2>
+      <div class="grid"></div>
+      <p class="note"></p>
+    </section>
+    <section class="booking">
+      <h2></h2>
+      <p class="bookingText"></p>
+      <a class="button"></a>
+    </section>
+    <footer></footer>`;
+  page.querySelector('h1').textContent = data.name;
+  page.querySelector('.role').textContent = data.role;
+  page.querySelector('.intro').textContent = data.intro;
+  const facts = page.querySelector('.facts');
+  data.facts.forEach(f => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<span class="label"></span><span class="value"></span>';
+    row.querySelector('.label').textContent = f.label;
+    row.querySelector('.value').textContent = f.value;
+    facts.appendChild(row);
+  });
+  page.querySelector('.gallery h2').textContent = data.galleryHeading;
+  page.querySelector('.note').textContent = data.galleryNote;
+  const grid = page.querySelector('.grid');
+  data.photos.forEach((photo, index) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'shot';
+    btn.setAttribute('aria-label', photo.alt + '. Open full size');
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = photo.alt;
+    img.loading = index > 1 ? 'lazy' : 'eager';
+    btn.appendChild(img);
+    btn.addEventListener('click', () => open(index));
+    grid.appendChild(btn);
+  });
+  page.querySelector('.booking h2').textContent = data.bookingHeading;
+  page.querySelector('.bookingText').textContent = data.bookingText;
+  const button = page.querySelector('.button');
+  button.textContent = data.buttonLabel;
+  button.href = data.instagramUrl;
+  page.querySelector('footer').textContent = data.footerText;
+  page.hidden = false;
+
+  const viewer = document.getElementById('viewer');
+  const big = document.getElementById('big');
+  const count = document.getElementById('count');
+  let current = 0;
+  function show(i) {
+    current = (i + data.photos.length) % data.photos.length;
+    big.src = data.photos[current].src;
+    big.alt = data.photos[current].alt;
+    count.textContent = (current + 1) + ' of ' + data.photos.length;
+  }
+  window.open = (i) => { show(i); viewer.showModal(); };
+  document.getElementById('close').addEventListener('click', () => viewer.close());
+  document.getElementById('prev').addEventListener('click', () => show(current - 1));
+  document.getElementById('next').addEventListener('click', () => show(current + 1));
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!viewer.open) return;
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+});
+</script>
+</body>
+</html>
