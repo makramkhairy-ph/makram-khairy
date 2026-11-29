@@ -1,0 +1,76 @@
+{
+  "name": "Makram Khairy",
+  "role": "Wedding and portrait photographer",
+  "intro": "Let's freeze your dream moments. Based in Cairo, available worldwide.",
+  "facts": [
+    {
+      "label": "Work",
+      "value": "Weddings and portraits"
+    },
+    {
+      "label": "Based in",
+      "value": "Cairo, available worldwide"
+    },
+    {
+      "label": "Instagram",
+      "value": "@makram_khairyphotographer"
+    }
+  ],
+  "galleryHeading": "Selected work",
+  "galleryNote": "Tap any photo to see it full size.",
+  "photos": [
+    {
+      "src": "photos/makram-01.jpg",
+      "alt": "The groom lifting his bride in the air while she raises one arm"
+    },
+    {
+      "src": "photos/makram-02.jpg",
+      "alt": "Bride and groom under the veil"
+    },
+    {
+      "src": "photos/makram-03.jpg",
+      "alt": "Bride standing by a wooden shutter window"
+    },
+    {
+      "src": "photos/makram-04.jpg",
+      "alt": "Bride in front of a wooden mashrabiya screen in a garden, long white veil"
+    },
+    {
+      "src": "photos/makram-05.jpg",
+      "alt": "Couple standing under a green arch at dusk"
+    },
+    {
+      "src": "photos/makram-06.jpg",
+      "alt": "Portrait of a bride against a white wall"
+    },
+    {
+      "src": "photos/makram-07.jpg",
+      "alt": "Couple laughing with blue flowers behind them"
+    },
+    {
+      "src": "photos/makram-08.jpg",
+      "alt": "Bride standing in front of a gold curtain"
+    },
+    {
+      "src": "photos/makram-09.jpg",
+      "alt": "Bride from behind with her hair up"
+    },
+    {
+      "src": "photos/makram-10.jpg",
+      "alt": "Couple under green drapes at a wedding"
+    },
+    {
+      "src": "photos/makram-11.jpg",
+      "alt": "Bride among turquoise paper fans"
+    },
+    {
+      "src": "photos/makram-12.jpg",
+      "alt": "Couple holding each other"
+    }
+  ],
+  "bookingHeading": "Get in touch",
+  "bookingText": "Booking and inquiries happen over Instagram. Message me there and we take it from the first hello.",
+  "buttonLabel": "Message me on Instagram",
+  "instagramUrl": "https://www.instagram.com/makram_khairyphotographer",
+  "footerText": "Booking and inquiries: @makram_khairyphotographer on Instagram."
+}
