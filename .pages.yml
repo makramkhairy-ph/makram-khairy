@@ -1,0 +1,62 @@
+media:
+  input: photos
+  output: /photos
+
+content:
+  - name: site
+    label: Site text
+    type: file
+    path: content.json
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: role
+        label: One line under the name
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: facts
+        label: Three facts
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: value
+            label: Value
+            type: string
+      - name: galleryHeading
+        label: Gallery heading
+        type: string
+      - name: galleryNote
+        label: Line under the gallery
+        type: string
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Photo
+            type: image
+          - name: alt
+            label: Description of the photo
+            type: string
+      - name: bookingHeading
+        label: Booking heading
+        type: string
+      - name: bookingText
+        label: Booking text
+        type: text
+      - name: buttonLabel
+        label: Button text
+        type: string
+      - name: instagramUrl
+        label: Instagram link
+        type: string
+      - name: footerText
+        label: Footer line
+        type: string
