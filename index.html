@@ -10,17 +10,17 @@
 <meta property="og:image" content="photos/makram-11.jpg">
 <link rel="stylesheet" href="style.css">
 <style>
-/* gallery mosaic: one photo on its own, then two side by side, repeating */
+/* gallery mosaic: one photo on its own, then three side by side, then two, repeating */
 .grid { display: flex; flex-direction: column; column-count: 1; gap: 10px; }
-.m-row { display: grid; gap: 10px; grid-template-columns: 1fr; }
-.m-row.two { grid-template-columns: 1fr 1fr; }
+.m-row { display: grid; gap: 10px; grid-template-columns: repeat(var(--cols, 1), 1fr); }
 .m-row .shot { margin: 0; border-radius: 14px; }
-.m-row.two .shot { aspect-ratio: 4 / 5; }
-.m-row.two .shot img { width: 100%; height: 100%; object-fit: cover; }
+.m-row.multi .shot { aspect-ratio: 4 / 5; }
+.m-row.multi .shot img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 760px) {
   .grid { column-count: 1; gap: 14px; }
   .m-row { gap: 14px; }
-  .m-row .shot { border-radius: 18px; }  .m-row.one .shot { aspect-ratio: 3 / 2; }
+  .m-row .shot { border-radius: 18px; }
+  .m-row.one .shot { aspect-ratio: 3 / 2; }
   .m-row.one .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 }
 </style>
@@ -94,14 +94,16 @@ fetch('content.json').then(r => r.json()).then(data => {
     btn.addEventListener('click', () => open(index));
     return btn;
   };
-  // Mosaic: one photo on its own, then two side by side, repeating.
+  // Mosaic: one full-width photo, then three side by side, then two, repeating.
+  const rhythm = [1, 3, 2];
   let index = 0;
   let rowIndex = 0;
   while (index < data.photos.length) {
+    const want = rhythm[rowIndex % rhythm.length];
+    const take = Math.min(want, data.photos.length - index);
     const row = document.createElement('div');
-    const wide = rowIndex % 2 === 1 && index + 1 < data.photos.length;
-    row.className = wide ? 'm-row two' : 'm-row one';
-    const take = wide ? 2 : 1;
+    row.className = 'm-row ' + (take === 1 ? 'one' : 'multi');
+    row.style.setProperty('--cols', take);
     for (let k = 0; k < take; k++) {
       row.appendChild(makeShot(data.photos[index], index));
       index++;
@@ -141,4 +143,3 @@ fetch('content.json').then(r => r.json()).then(data => {
 </script>
 </body>
 </html>
-
