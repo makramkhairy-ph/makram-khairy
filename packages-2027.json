@@ -24,7 +24,7 @@
           "title": "VIP Day",
           "tag": "Casual session · Promo included",
           "includes": ["2 photographers", "Preparation shoots", "Photo session", "Party shoots", "Album 30*60"],
-          "lines": [{ "kind": "price", "label": "12 hours", "price": "22000" }, { "kind": "price", "label": "16 hours", "price": "25000" }]
+          "lines": [{ "kind": "price", "label": "12 hours", "price": "22000" }, { "kind": "price", "label": "16 hours", "price": "25000" }, { "kind": "note", "text": "Included extras worth 15,000 EGP" }, { "kind": "note", "text": "casual session 4,000 or media coverage 5,000" }, { "kind": "note", "text": "promo 8,000 + album 2,000" }]
         }
       ],
       "promo": { "title": "Promo", "lines": [{ "kind": "price", "label": "Full Day promo", "price": "8000" }] }
@@ -73,13 +73,11 @@
       "cards": [
         {
           "lines": [
-            { "kind": "price", "label": "Extra photographer", "price": "2000" },
+            { "kind": "price", "label": "Extra photographer", "price": "3000" },
             { "kind": "price", "label": "Extra hour", "price": "1500" },
             { "kind": "price", "label": "Media coverage", "price": "5000" },
             { "kind": "note", "text": "Same day delivery for all raw files" },
-            { "kind": "price", "label": "Album", "price": "2000" },
-            { "kind": "price", "label": "Raw videos", "price": "4000" },
-            { "kind": "price", "label": "Raw photos", "price": "2000" }
+            { "kind": "price", "label": "Album", "price": "2000" }
           ]
         },
         {
