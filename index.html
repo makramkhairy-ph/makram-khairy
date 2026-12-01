@@ -9,6 +9,21 @@
 <meta property="og:description" content="Let's freeze your dream moments. Based in Cairo, available worldwide.">
 <meta property="og:image" content="photos/makram-11.jpg">
 <link rel="stylesheet" href="style.css">
+<style>
+/* gallery mosaic: one photo on its own, then two side by side, repeating */
+.grid { display: flex; flex-direction: column; column-count: 1; gap: 10px; }
+.m-row { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.m-row.two { grid-template-columns: 1fr 1fr; }
+.m-row .shot { margin: 0; border-radius: 14px; }
+.m-row.two .shot { aspect-ratio: 4 / 5; }
+.m-row.two .shot img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 760px) {
+  .grid { column-count: 1; gap: 14px; }
+  .m-row { gap: 14px; }
+  .m-row .shot { border-radius: 18px; }  .m-row.one .shot { aspect-ratio: 3 / 2; }
+  .m-row.one .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+}
+</style>
 </head>
 <body>
 <nav class="site-nav">
@@ -66,7 +81,7 @@ fetch('content.json').then(r => r.json()).then(data => {
   page.querySelector('.gallery h2').textContent = data.galleryHeading;
   page.querySelector('.note').textContent = data.galleryNote;
   const grid = page.querySelector('.grid');
-  data.photos.forEach((photo, index) => {
+  const makeShot = (photo, index) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'shot';
@@ -77,8 +92,23 @@ fetch('content.json').then(r => r.json()).then(data => {
     img.loading = index > 1 ? 'lazy' : 'eager';
     btn.appendChild(img);
     btn.addEventListener('click', () => open(index));
-    grid.appendChild(btn);
-  });
+    return btn;
+  };
+  // Mosaic: one photo on its own, then two side by side, repeating.
+  let index = 0;
+  let rowIndex = 0;
+  while (index < data.photos.length) {
+    const row = document.createElement('div');
+    const wide = rowIndex % 2 === 1 && index + 1 < data.photos.length;
+    row.className = wide ? 'm-row two' : 'm-row one';
+    const take = wide ? 2 : 1;
+    for (let k = 0; k < take; k++) {
+      row.appendChild(makeShot(data.photos[index], index));
+      index++;
+    }
+    grid.appendChild(row);
+    rowIndex++;
+  }
   page.querySelector('.booking h2').textContent = data.bookingHeading;
   page.querySelector('.bookingText').textContent = data.bookingText;
   const button = page.querySelector('.button');
@@ -111,3 +141,4 @@ fetch('content.json').then(r => r.json()).then(data => {
 </script>
 </body>
 </html>
+
